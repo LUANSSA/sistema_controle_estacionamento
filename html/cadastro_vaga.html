@@ -141,14 +141,24 @@
             </select>
           </div>
 
-          <!-- Tipo de caga -->
+          <!-- Modelo de Vaga -->
+          <div class="campo">
+            <label for="modelo">Modelo de vaga <span class="obrigatorio">*</span></label>
+            <select id="modelo" name="modelo" required>
+              <option value="" selected disabled>Selecione o tipo</option>
+              <option value="vaga-fixa">Vaga fixa</option>
+              <option value="vaga-rotativa">Vaga rotativa</option>
+              <option value="vaga-para-visitante">Vaga para visitante</option>
+            </select>
+          </div>
+
+          <!-- Tipo de Vaga -->
           <div class="campo">
             <label for="tipo">Tipo de vaga <span class="obrigatorio">*</span></label>
             <select id="tipo" name="tipo" required>
               <option value="" selected disabled>Selecione o tipo</option>
               <option value="carro">Carro</option>
               <option value="moto">Motocicleta</option>
-              <option value="visitante">Visitante</option>
             </select>
           </div>
 

@@ -17,22 +17,20 @@ form.addEventListener("submit", async (evento) =>{
         localizacao: document.getElementById("localizacao").value,
         status: document.getElementById("status").value,
         observacoes: document.getElementById("observacoes").value,
-        pcd: document.getElementById("pcd").value
+        pcd: document.getElementById("pcd").value,
+        modelo: document.getElementById("modelo").value
     }
 
     try {
         // Insere vaga
         const resposta = await inserirVaga(campos);
         alert("Cadastro realizado com sucesso!");
-
-        const listagem = await listarVaga();
-        console.log(listagem);
         
         // window.location.href = "listagem_vaga.html";
 
     } catch (error) {
         // Mensagem de erro
-        console.error("Erro ao cadastrar vaga:", erro);
+        console.error("Erro ao cadastrar vaga:", error);
         alert("Não foi possível cadastrar a vaga.");
 
     }
