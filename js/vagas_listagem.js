@@ -1,5 +1,26 @@
+// Listar vagas
+async function cards() {
+  try {
+    // Listagem de vagas
+    const listagem_de_vagas = await listarVaga();
+    const vagas = [];
+
+    // Criando
+    for(let i = 1; i < listagem_de_vagas.length; i++){
+      console.log(listagem_de_vagas[i])
+    }
+    
+
+
+  } catch (error) {
+    console.error("Erro ao listar vagas", error);
+    alert("Não foi possível listar vagas.");
+  }
+}
+cards();
+
 // Dados das vagas ocupadas: número -> [placa, nome, apartamento]
-const OCUPADAS = {
+const CLIENTES = {
   1: ['ABC1D23', 'Marina Costa', '101 / A'],
   2: ['QWE4R56', 'Carlos Mendes', '204 / B'],
   3: ['RTY7U89', 'Fernanda Lima', '302 / A'],
@@ -14,7 +35,7 @@ const TOTAL_VAGAS = 12;
 // Monta a lista completa de vagas
 const vagas = [];
 for (let i = 1; i <= TOTAL_VAGAS; i++) {
-  const d = OCUPADAS[i];
+  const d = CLIENTES[i];
   vagas.push({
     n: String(i).padStart(2, '0'),
     ocupada: Boolean(d),
@@ -24,11 +45,14 @@ for (let i = 1; i <= TOTAL_VAGAS; i++) {
   });
 }
 
+// Conta a quantidade de cagas ocupadas e livres
 const totalOcupadas = vagas.filter((v) => v.ocupada).length;
 const totalLivres = vagas.length - totalOcupadas;
 
+// Posição inicial do filtro
 let filtroAtual = 'todas';
 
+// Filtro
 const FILTROS = [
   { id: 'todas', label: 'Todas (' + vagas.length + ')' },
   { id: 'livres', label: 'Livres (' + totalLivres + ')' },
@@ -40,27 +64,44 @@ const elGrade = document.getElementById('grade');
 
 function cardOcupada(v) {
   return `
-    <div class="vaga vaga--ocupada">
-      <div class="vaga-cabecalho">
-        <b class="vaga-numero">Vaga ${v.n}</b>
+      <div class="vaga vaga--ocupada">
+      <img class="vaga-img" src="../img/vaga1.jpeg" alt="Imagem da vaga">
+
+      <div class="vaga-conteudo">
+        <div class="vaga-cabecalho">
+          <b class="vaga-numero">Vaga ${v.n}</b>
         <span class="selo">Ocupada</span>
       </div>
+
       <div class="vaga-dados">
         <div class="vaga-placa">${v.placa}</div>
-        <div class="vaga-morador">${v.nome} <span>· Apto ${v.apto}</span></div>
+        <div class="vaga-morador">
+          ${v.nome} <span>· Apto ${v.apto}</span>
+        </div>
       </div>
-    </div>`;
+    </div>
+  </div>`;
 }
 
 function cardLivre(v) {
   return `
     <div class="vaga vaga--livre">
-      <div class="vaga-cabecalho">
-        <b class="vaga-numero">Vaga ${v.n}</b>
-        <span class="selo">Livre</span>
+      <img class="vaga-img" src="../img/vaga1.jpeg" alt="Imagem da vaga">
+
+      <div class="vaga-conteudo">
+        <div class="vaga-cabecalho">
+          <b class="vaga-numero">Vaga ${v.n}</b>
+          <span class="selo">Livre</span>
+        </div>
+
+        <div class="vaga-disponivel">
+          Disponível para reserva
+        </div>
+
+        <a href="Main.dc.html" class="vaga-reservar">
+          Reservar esta vaga
+        </a>
       </div>
-      <div class="vaga-disponivel">Disponível para reserva</div>
-      <a href="Main.dc.html" class="vaga-reservar">Reservar esta vaga</a>
     </div>`;
 }
 

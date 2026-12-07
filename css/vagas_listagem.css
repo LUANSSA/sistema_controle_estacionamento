@@ -219,12 +219,44 @@ a:focus-visible {
 }
 
 .vaga {
-  height: 140px;
+  height: 180px;
+  position: relative;
   border-radius: 14px;
+  overflow: hidden;
   padding: 14px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+/* Imagem de fundo */
+.vaga-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Camada escura */
+.vaga::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.60);
+  z-index: 1;
+}
+
+/* Conteúdo acima da imagem */
+.vaga-conteudo {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
 }
 
 .vaga-cabecalho {
@@ -233,24 +265,8 @@ a:focus-visible {
   justify-content: space-between;
 }
 
-.vaga-numero { font-size: 20px; }
-
-.selo {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-}
-
-/* Vaga ocupada */
-.vaga--ocupada {
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-}
-
-.vaga--ocupada .selo {
-  background: #F1F5F9;
-  color: #334155;
+.vaga-numero {
+  font-size: 20px;
 }
 
 .vaga-dados {
@@ -265,34 +281,10 @@ a:focus-visible {
   letter-spacing: 0.05em;
 }
 
-.vaga-morador { font-size: 14px; }
-.vaga-morador span { color: #475569; }
-
-/* Vaga livre */
-.vaga--livre {
-  background: #F0FDF4;
-  border: 1px solid #86EFAC;
-}
-
-.vaga--livre .selo {
-  background: #DCFCE7;
-  color: #166534;
-}
-
-.vaga-disponivel {
+.vaga-morador {
   font-size: 14px;
-  color: #166534;
-  font-weight: 500;
 }
 
-.vaga-reservar {
-  height: 40px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #FFFFFF;
-  font-size: 14px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.vaga-morador span {
+  color: #E2E8F0;
 }
