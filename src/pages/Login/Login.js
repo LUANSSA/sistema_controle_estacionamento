@@ -14,7 +14,7 @@ export function useLogin() {
       senha: senha
     });
 
-    navigate('/reserva');
+    navigate('/reservas');
   }
 
   return {
