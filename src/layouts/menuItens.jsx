@@ -12,6 +12,16 @@ export const itensMenu = [
     ),
   },
   {
+    rotulo: 'Lista de reservas',
+    rota: '/reservas-listagem',
+    icone: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M12 8v8M8 12h8" />
+      </>
+    ),
+  },
+  {
     rotulo: 'Vagas',
     rota: '/vagas',
     icone: (
