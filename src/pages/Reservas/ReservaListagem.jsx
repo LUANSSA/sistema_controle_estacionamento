@@ -2,11 +2,25 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import './ReservaListagem.css';
 
+// Chave usada para guardar as reservas no LocalStorage
+const CHAVE = 'reserva';
+
 // Listagem das reservas cadastradas
 export default function ReservaListagem() {
 
   // Recupera as reservas já cadastradas no LocalStorage
-  const [reservas] = useState(() => JSON.parse(localStorage.getItem("reserva")) || []);
+  const [reservas, setReservas] = useState(() => JSON.parse(localStorage.getItem(CHAVE)) || []);
+
+  // Exclui a reserva da posição informada e atualiza o LocalStorage e a tela
+  function handleExcluir(indice) {
+    const item = reservas[indice];
+    const confirmou = window.confirm(`Excluir a reserva da vaga ${item.vaga} (${item.placa})?`);
+    if (!confirmou) return;
+
+    const atualizadas = reservas.filter((_, i) => i !== indice);
+    localStorage.setItem(CHAVE, JSON.stringify(atualizadas));
+    setReservas(atualizadas);
+  }
 
   return (
     <>
@@ -43,6 +57,7 @@ export default function ReservaListagem() {
                   <th>Proprietário</th>
                   <th>Residência</th>
                   <th>Data e hora</th>
+                  <th>Ações</th>
                 </tr>
               </thead>
               <tbody>
@@ -54,6 +69,23 @@ export default function ReservaListagem() {
                     <td>{item.proprietario}</td>
                     <td>Apto {item.apartamento}, Bloco {item.bloco}</td>
                     <td>{item.data || "-"}</td>
+                    <td>
+                      <div className="tabela-acoes">
+                        <Link
+                          to={`/reservas/${indice}/editar`}
+                          className="botao botao--secundario botao--pequeno"
+                        >
+                          Alterar
+                        </Link>
+                        <button
+                          type="button"
+                          className="botao botao--perigo botao--pequeno"
+                          onClick={() => handleExcluir(indice)}
+                        >
+                          Excluir
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                 ))}
               </tbody>

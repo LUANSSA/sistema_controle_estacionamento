@@ -1,26 +1,59 @@
 import { useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import './ReservaFormulario.css';
 
-// Formulário de reserva de vagas
+// Campos do formulário vazios (usado no início e para limpar depois de cadastrar)
+const RESERVA_VAZIA = {
+  placa: "",
+  proprietario: "",
+  apartamento: "",
+  bloco: "",
+  modelo: "",
+  cor: "",
+  vaga: "",
+};
+
+// Formulário de reserva de vagas (cadastra uma reserva nova ou altera uma existente)
 export default function ReservaFormulario() {
 
   // Referência usada para abrir o modal
   const modalRef = useRef(null);
 
+  // Com "indice" na rota (/reservas/:indice/editar) o formulário altera uma reserva
+  const { indice } = useParams();
+  const navigate = useNavigate();
+  const editando = indice !== undefined;
+
+  // Reserva que será alterada, buscada no LocalStorage (undefined se não existir)
+  const [reservaEditada] = useState(() => {
+    if (!editando) return undefined;
+    const reservas = JSON.parse(localStorage.getItem("reserva")) || [];
+    return reservas[indice];
+  });
+
   // Armazena os dados digitados no formulário
-  const [reserva, setReserva] = useState({
-    placa: "",
-    proprietario: "",
-    apartamento: "",
-    bloco: "",
-    modelo: "",
-    cor: "",
-    vaga: "",
+  // Ao alterar, começa preenchido com os dados da reserva
+  const [reserva, setReserva] = useState(() => {
+    if (!reservaEditada) return RESERVA_VAZIA;
+
+    return {
+      placa: reservaEditada.placa,
+      proprietario: reservaEditada.proprietario,
+      apartamento: reservaEditada.apartamento,
+      bloco: reservaEditada.bloco,
+      modelo: reservaEditada.modelo,
+      cor: reservaEditada.cor,
+      vaga: reservaEditada.vaga,
+    };
   });
 
   // Armazena os dados exibidos no modal
   const [reservaSalva, setReservaSalva] = useState(null);
+
+  // Se a reserva a alterar não existe, volta para a listagem
+  if (editando && !reservaEditada) {
+    return <Navigate to="/vagas" replace />;
+  }
 
   // Atualiza os campos quando eles são alterados
   const atualizarAlteracao = (e) => {
@@ -38,32 +71,38 @@ export default function ReservaFormulario() {
       return;
     }
 
-    // Acrescenta a data e hora à reserva
-    const novaReserva = { ...reserva, data: new Date().toLocaleString("pt-BR") };
-
     // Recupera as reservas já cadastradas no LocalStorage
     const reservaCadastrada = JSON.parse(localStorage.getItem("reserva")) || [];
 
-    // Adiciona um novo item a lista de reservas
-    reservaCadastrada.push(novaReserva);
+    let reservaGravada;
+
+    if (editando) {
+      // Substitui os dados da reserva, mantendo a data e hora originais
+      reservaGravada = { ...reservaCadastrada[indice], ...reserva };
+      reservaCadastrada[indice] = reservaGravada;
+    } else {
+      // Acrescenta a data e hora à reserva e adiciona um novo item na lista
+      reservaGravada = { ...reserva, data: new Date().toLocaleString("pt-BR") };
+      reservaCadastrada.push(reservaGravada);
+    }
+
+    // Mostra os dados no console, como pede o desafio
+    console.log(reservaGravada);
 
     // Grava a lista atualizada no LocalStorage
     localStorage.setItem("reserva", JSON.stringify(reservaCadastrada));
 
     // Exibe o modal de confirmação
-    setReservaSalva(novaReserva);
+    setReservaSalva(reservaGravada);
     modalRef.current.showModal();
 
-    // Limpa os campos após o cadastro
-    setReserva({
-      placa: "",
-      proprietario: "",
-      apartamento: "",
-      bloco: "",
-      modelo: "",
-      cor: "",
-      vaga: "",
-    });
+    // Limpa os campos após o cadastro (ao alterar, a página volta para a listagem)
+    if (!editando) setReserva(RESERVA_VAZIA);
+  };
+
+  // Depois de fechar o modal de uma alteração, volta para a listagem
+  const aoFecharModal = () => {
+    if (editando) navigate("/reservas-listagem");
   };
 
   return (
@@ -71,7 +110,7 @@ export default function ReservaFormulario() {
       {/* Cabeçalho da página */}
       <header className="topo">
         <div className="topo-titulo">
-          <h1>Reservar vaga</h1>
+          <h1>{editando ? "Alterar reserva" : "Reservar vaga"}</h1>
           <p>Preencha os dados do proprietário, do veículo e da vaga desejada.</p>
         </div>
       </header>
@@ -160,14 +199,14 @@ export default function ReservaFormulario() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
-              Salvar reserva
+              {editando ? "Salvar alterações" : "Salvar reserva"}
             </button>
           </div>
         </form>
       </section>
 
       {/* Modal de confirmação */}
-      <dialog ref={modalRef} className="modal" aria-labelledby="modal-titulo">
+      <dialog ref={modalRef} className="modal" aria-labelledby="modal-titulo" onClose={aoFecharModal}>
         <div className="modal-conteudo">
           {/* Ícone de confirmação */}
           <div className="modal-icone" aria-hidden="true">
@@ -175,7 +214,7 @@ export default function ReservaFormulario() {
               <path d="M20 6 9 17l-5-5"></path>
             </svg>
           </div>
-          <h2 id="modal-titulo">Reserva realizada!</h2>
+          <h2 id="modal-titulo">{editando ? "Reserva atualizada!" : "Reserva realizada!"}</h2>
           <p className="modal-sub">Confira os dados da sua reserva abaixo.</p>
 
           {/* Dados da reserva */}

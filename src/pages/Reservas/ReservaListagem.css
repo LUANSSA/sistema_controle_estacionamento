@@ -39,3 +39,23 @@
   text-align: center;
   color: #6b7280;
 }
+
+.tabela-acoes { display: flex; gap: 8px; }
+
+.botao--pequeno {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.botao--perigo {
+  border: 1px solid #FCA5A5;
+  background: #FFFFFF;
+  color: #B91C1C;
+}
+
+.botao--perigo:hover { background: #FEF2F2; }
+
+@media (max-width: 560px) {
+  .tabela-acoes .botao { width: auto; }
+}

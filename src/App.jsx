@@ -22,6 +22,7 @@ function App() {
         <Route element={<MainLayout></MainLayout>}>
           <Route path="/reservas" element={<ReservaFormulario />} />
           <Route path="/reservas-listagem" element={<ReservaListagem />} />
+          <Route path="/reservas/:indice/editar" element={<ReservaFormulario />} />
           <Route path="/vagas" element={<VagasListagem />} />
           <Route path="/veiculos" element={<VeiculosListagem />} />
           <Route path="/residencias" element={<ResidenciasListagem />} />
